@@ -1,0 +1,234 @@
+:root {
+  --addEmployee-bg: #ffffff;
+  --addEmployee-accent: #34b1fd;
+  --addEmployee-accent-dark: #2999e2;
+  --addEmployee-accent-light: #eaf6ff;
+  --addEmployee-text: #1f2937;
+  --addEmployee-muted: #6b7280;
+  --addEmployee-border: #e5e7eb;
+  --addEmployee-radius: 8px;
+  --addEmployee-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --addEmployee-transition: all 0.2s ease-in-out;
+}
+
+.addEmployee_card {
+  background: var(--addEmployee-bg);
+  border-radius: var(--addEmployee-radius);
+  box-shadow: var(--addEmployee-shadow);
+  padding: 30px 40px;
+  margin: 30px;
+  margin-top: 60px;
+  padding-right: 60px;
+  color: var(--addEmployee-text);
+  
+  font-family: "Roboto", sans-serif;
+  width: calc(100% - 60px);
+  box-sizing: border-box;
+}
+
+
+.addEmployee_stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.addEmployee_stepper::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 5%;
+  right: 5%;
+  height: 3px;
+  background: var(--addEmployee-border);
+  z-index: 0;
+  border-radius: 4px;
+}
+
+.addEmployee_step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 33.3%;
+  cursor: pointer;
+  transition: var(--addEmployee-transition);
+}
+
+.addEmployee_circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f5f6f7;
+  color: var(--addEmployee-text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  font-weight: 600;
+  border: 3px solid transparent;
+  transition: var(--addEmployee-transition);
+}
+
+.addEmployee_label {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--addEmployee-muted);
+}
+
+.addEmployee_step.active .addEmployee_circle {
+  background: var(--addEmployee-accent-light);
+  border-color: var(--addEmployee-accent);
+  color: var(--addEmployee-accent);
+  transform: scale(1.1);
+}
+.addEmployee_step.completed .addEmployee_circle {
+  background: var(--addEmployee-accent);
+  color: white;
+}
+.addEmployee_step.completed .addEmployee_label {
+  color: var(--addEmployee-accent);
+}
+
+/* ==========================================
+   FORM SECTION & FIELDS
+========================================== */
+form section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+form section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h3 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  color: var(--addEmployee-text);
+  font-weight: 600;
+}
+
+.addEmployee_formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  column-gap: 60px;
+  margin-bottom: 20px;
+}
+
+.addEmployee_field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+  color: var(--addEmployee-text);
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--addEmployee-radius);
+  border: 1px solid var(--addEmployee-border);
+  background: #fff;
+  color: var(--addEmployee-text);
+  font-size: 18px;
+  outline: none;
+  transition: var(--addEmployee-transition);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--addEmployee-accent);
+  box-shadow: 0 0 6px rgba(52, 177, 253, 0.3);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+.addEmployee_btnGroup {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  gap: 10px;
+}
+
+button {
+  background: var(--addEmployee-accent);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--addEmployee-radius);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: var(--addEmployee-transition);
+}
+
+button:hover {
+  background: var(--addEmployee-accent-dark);
+  transform: scale(1.02);
+}
+
+.addEmployee_btnSecondary {
+  background: #f5f6f7;
+  color: var(--addEmployee-text);
+  border: 1px solid var(--addEmployee-border);
+}
+
+.addEmployee_btnSecondary:hover {
+  background: #e9ecef;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+@media (max-width: 900px) {
+  .addEmployee_formGrid {
+    grid-template-columns: 1fr;
+  }
+  .addEmployee_stepper::before {
+    top: 28px;
+  }
+  .addEmployee_circle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 650px) {
+  .addEmployee_card {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  .addEmployee_stepper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .addEmployee_stepper::before {
+    display: none;
+  }
+
+  .addEmployee_step {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+}

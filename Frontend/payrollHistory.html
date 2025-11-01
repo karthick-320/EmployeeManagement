@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Dashboard - Payroll History</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="payrollHistory.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard_main_page">
+      <div class="dashboard_container_left_navbar">
+        <div>
+          <div class="dashboard_container_left_navbar_top">
+            <img src="./assests/logo.svg" alt="Logo" />
+            <p class="dashboard_container_left_navbar_top_heading">
+              Employee Management
+            </p>
+          </div>
+
+          <div class="dashboard_container_left_navbar_bottom">
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              style="background-color: #34b1fd; color: white"
+              onclick="window.location.href='admindashboard.html'"
+            >
+              <i class="fa-solid fa-house"></i>
+              <p>Dashboard</p>
+            </div>
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='attendance.html'"
+            >
+              <i class="fa-solid fa-clipboard-user"></i>
+              <p>Attendance</p>
+            </div>
+            <!-- <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-money-check-dollar"></i>
+              <p>Payroll</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <p>Performance</p>
+            </div> -->
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='./Authentication/Login.html'"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <p>Logout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard_container">
+        <header class="dashboard_navbar">
+          <nav class="dashboard_nav-links">
+            <a
+              href="./EmployeeDetail.html"
+              class="dashboard_nav-link personalinfo"
+              >Personal info</a
+            >
+            <a href="./detail.html" class="dashboard_nav-link personalinfo"
+              >Employee details</a
+            >
+            <a href="./payroll.html" class="dashboard_nav-link personalinfo"
+              >Payroll details</a
+            >
+            <a
+              href="#"
+              class="dashboard_nav-link dashboard_nav-link--active personalinfo"
+              >Payroll history</a
+            >
+            <!-- <a href="#" class="dashboard_nav-link personalinfo"
+              >Leave history</a
+            > -->
+          </nav>
+        </header>
+
+        <main class="content-area">
+          <div class="payroll-history-container">
+            <h2 class="content-title">Payroll History</h2>
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pay Period</th>
+                    <th>Pay Date</th>
+                    <th>Gross Pay</th>
+                    <th>Deductions</th>
+                    <th>Net Pay</th>
+                    <th>Payslip</th>
+                  </tr>
+                </thead>
+                <tbody id="payroll-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const empId = params.get("id");
+
+        const links = document.getElementsByClassName("personalinfo");
+        for (let link of links) {
+          link.href = `${link.getAttribute("href")}?id=${empId}`;
+        }
+        fetchPayrollHistory(empId);
+      });
+
+      async function fetchPayrollHistory(employeeId) {
+        const tableBody = document.getElementById("payroll-history-body");
+        tableBody.innerHTML =
+          '<tr><td colspan="6" style="text-align:center;">Loading...</td></tr>'; // Clear and show loading
+
+        try {
+          const response = await fetch(
+            `http://localhost:3000/api/employees/${employeeId}/payroll-history`
+          );
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const payrollHistory = await response.json();
+
+          if (payrollHistory.length === 0) {
+            tableBody.innerHTML =
+              '<tr><td colspan="6" style="text-align:center;">No paid payroll history found.</td></tr>';
+            return;
+          }
+
+          tableBody.innerHTML = "";
+
+          payrollHistory.forEach((record) => {
+            const row = document.createElement("tr");
+
+            const grossSalary = parseFloat(record.gross_salary).toFixed(2);
+            const totalDeductions = parseFloat(record.total_deductions).toFixed(
+              2
+            );
+            const netSalary = parseFloat(record.net_salary).toFixed(2);
+
+            const paymentDate = record.payment_date
+              ? record.payment_date
+              : "N/A";
+
+            row.innerHTML = `
+              <td>${record.pay_period_start} - ${record.pay_period_end}</td>
+              <td>${paymentDate}</td>
+              <td>₹${grossSalary}</td>
+              <td>₹${totalDeductions}</td>
+              <td>₹${netSalary}</td>
+              <td><a href="/payslip/${record.id}" class="payslip-link" target="_blank">View</a></td>
+            `;
+            tableBody.appendChild(row);
+          });
+        } catch (error) {
+          console.error("Failed to fetch payroll history:", error);
+          tableBody.innerHTML =
+            '<tr><td colspan="6" style="text-align:center; color:red;">Could not load data. Please try again later.</td></tr>';
+        }
+      }
+    </script>
+  </body>
+</html>

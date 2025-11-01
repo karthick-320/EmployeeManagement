@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Portal - Payroll Details</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="payroll.css" />
+  </head>
+  <body>
+    <div class="dashboard_main_page">
+      <div class="dashboard_container_left_navbar">
+        <div>
+          <div class="dashboard_container_left_navbar_top">
+            <img src="./assests/logo.svg" alt="Logo" />
+            <p class="dashboard_container_left_navbar_top_heading">
+              Employee Management
+            </p>
+          </div>
+
+          <div class="dashboard_container_left_navbar_bottom">
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              style="background-color: #34b1fd; color: white"
+              onclick="window.location.href='admindashboard.html'"
+            >
+              <i class="fa-solid fa-house"></i>
+              <p>Dashboard</p>
+            </div>
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='attendance.html'"
+            >
+              <i class="fa-solid fa-clipboard-user"></i>
+              <p>Attendance</p>
+            </div>
+            <!-- <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-money-check-dollar"></i>
+              <p>Payroll</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <p>Performance</p>
+            </div> -->
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='./Authentication/Login.html'"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <p>Logout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard_container">
+        <header class="dashboard_navbar">
+          <nav class="dashboard_nav-links">
+            <a
+              href="./EmployeeDetail.html"
+              class="dashboard_nav-link personalinfo"
+              >Personal info</a
+            >
+            <a href="./detail.html" class="dashboard_nav-link personalinfo"
+              >Employee details</a
+            >
+            <a
+              href="./payroll.html"
+              class="dashboard_nav-link dashboard_nav-link--active personalinfo"
+              >Payroll details</a
+            >
+            <a
+              href="./payrollHistory.html"
+              class="dashboard_nav-link personalinfo"
+              >Payroll history</a
+            >
+            <!-- <a href="#" class="dashboard_nav-link personalinfo"
+              >Leave history</a
+            > -->
+          </nav>
+        </header>
+
+        <main class="dashboard_main">
+          <h1 class="employee_payroll_title">Payroll Information</h1>
+          <div
+            id="loader"
+            style="text-align: center; padding: 40px; font-size: 1.2rem"
+          >
+            Loading payroll data...
+          </div>
+
+          <div
+            class="employee_payroll_detail-cards-container"
+            style="display: none"
+          >
+            <div class="employee_payroll_card employee_payroll_major-card">
+              <h2 id="current-pay-cycle-title">Current Pay Cycle</h2>
+
+              <div class="employee_payroll_pay-summary-grid">
+                <div class="employee_payroll_net-pay-highlight">
+                  <p>Net Pay (Take Home)</p>
+                  <p id="net-pay-amount">₹0.00</p>
+                </div>
+                <div class="employee_payroll_mini-stat">
+                  <p>Gross Earnings</p>
+                  <p id="gross-earnings-amount">₹0.00</p>
+                </div>
+                <div
+                  class="employee_payroll_mini-stat employee_payroll_deductions"
+                >
+                  <p>Total Deductions</p>
+                  <p id="total-deductions-amount">(₹0.00)</p>
+                </div>
+              </div>
+
+              <div class="employee_payroll_pay-detail-fields">
+                <div class="employee_payroll_detail-item">
+                  <span>Next Pay Date</span>
+                  <span id="next-pay-date">--</span>
+                </div>
+
+                <div class="employee_payroll_detail-item">
+                  <span>Bank Account</span>
+                  <span id="bank-account">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="employee_payroll_card employee_payroll_minor-card">
+              <h2>Annual Compensation & Statutory</h2>
+              <div class="employee_payroll_annual-fields">
+                <div>
+                  <span>Annual CTC</span>
+                  <span id="annual-ctc">₹0.00</span>
+                </div>
+                <div>
+                  <span>PAN</span>
+                  <span id="pan-number">--</span>
+                </div>
+                <div>
+                  <span>PF/Retirement Status</span>
+                  <span id="pf-status" class="employee_payroll_status-enrolled"
+                    >Enrolled</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const params = new URLSearchParams(window.location.search);
+        const empId = params.get("id");
+
+        const links = document.getElementsByClassName("personalinfo");
+        for (let link of links) {
+          link.href = `${link.getAttribute("href")}?id=${empId}`;
+        }
+
+        const loader = document.getElementById("loader");
+        const mainContent = document.querySelector(
+          ".employee_payroll_detail-cards-container"
+        );
+        const historyCard = document.getElementById("history-card");
+
+        const currencyFormatter = new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          minimumFractionDigits: 2,
+        });
+
+        try {
+          const response = await fetch(
+            `http://localhost:3000/api/payroll/${empId}`
+          );
+
+          const contentType = response.headers.get("content-type");
+          if (!contentType || !contentType.includes("application/json")) {
+            const responseText = await response.text();
+            throw new TypeError(
+              `Expected JSON but received a different content type. Response: ${responseText.slice(
+                0,
+                200
+              )}...`
+            );
+          }
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(
+              errorData.message || `HTTP error! status: ${response.status}`
+            );
+          }
+          const data = await response.json();
+
+          const { currentPayCycle, annualCompensation, bankDetails } = data;
+
+          document.getElementById(
+            "current-pay-cycle-title"
+          ).textContent = `Current Pay Cycle (${currentPayCycle.payPeriod})`;
+          document.getElementById("net-pay-amount").textContent =
+            currencyFormatter.format(currentPayCycle.net_salary);
+          document.getElementById("gross-earnings-amount").textContent =
+            currencyFormatter.format(currentPayCycle.gross_salary);
+          document.getElementById(
+            "total-deductions-amount"
+          ).textContent = `(${currencyFormatter.format(
+            currentPayCycle.total_deductions
+          )})`;
+          document.getElementById("next-pay-date").textContent =
+            currentPayCycle.nextPayDate;
+
+          document.getElementById("annual-ctc").textContent =
+            currencyFormatter.format(annualCompensation.annualCTC);
+          document.getElementById("pan-number").textContent =
+            annualCompensation.pan;
+          document.getElementById("pf-status").textContent =
+            annualCompensation.pfStatus;
+          document.getElementById(
+            "bank-account"
+          ).textContent = `${bankDetails.name} (${bankDetails.accountNumber})`;
+
+          loader.style.display = "none";
+          mainContent.style.display = "flex";
+          // historyCard.style.display = "block";
+        } catch (error) {
+          console.error("Failed to load payroll data:", error);
+
+          let userMessage = "Failed to load payroll data.";
+          if (error instanceof TypeError) {
+            userMessage =
+              "Error: Could not connect to the server or received an invalid response. Please ensure the backend API is running correctly.";
+          } else {
+            userMessage += ` ${error.message}`;
+          }
+          loader.textContent = userMessage;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <!-- <link rel="stylesheet" href="detail.css" /> -->
+    <link rel="stylesheet" href="EmployeeDetails.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard_main_page">
+      <div class="dashboard_container_left_navbar">
+        <div>
+          <div class="dashboard_container_left_navbar_top">
+            <img src="./assests/logo.svg" alt="Logo" />
+            <p class="dashboard_container_left_navbar_top_heading">
+              Employee Management
+            </p>
+          </div>
+
+          <div class="dashboard_container_left_navbar_bottom">
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              style="background-color: #34b1fd; color: white"
+              onclick="window.location.href='admindashboard.html'"
+            >
+              <i class="fa-solid fa-house"></i>
+              <p>Dashboard</p>
+            </div>
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='attendance.html'"
+            >
+              <i class="fa-solid fa-clipboard-user"></i>
+              <p>Attendance</p>
+            </div>
+            <!-- <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-money-check-dollar"></i>
+              <p>Payroll</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <p>Performance</p>
+            </div> -->
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='./Authentication/Login.html'"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <p>Logout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard_container">
+        <header class="dashboard_navbar">
+          <nav class="dashboard_nav-links">
+            <a class="dashboard_nav-link dashboard_nav-link--active"
+              >Personal info</a
+            >
+            <a href="./detail.html" class="dashboard_nav-link personalinfo"
+              >Employee details</a
+            >
+            <a href="./payroll.html" class="dashboard_nav-link personalinfo"
+              >Payroll details</a
+            >
+            <a
+              href="./payrollHistory.html"
+              class="dashboard_nav-link personalinfo"
+              >Payroll history</a
+            >
+            <!-- <a href="#" class="dashboard_nav-link personalinfo"
+              >Leave history</a
+            > -->
+          </nav>
+        </header>
+
+        <section class="personal-info-section">
+          <h2>Personal info</h2>
+          <div class="info-grid">
+            <div class="card basic-info-card">
+              <div class="card-header">
+                <h3>Basic information</h3>
+                <!-- <i class="fa-solid fa-pencil"></i> -->
+              </div>
+              <div class="card-body">
+                <div class="profile-summary">
+                  <img
+                    id="profile_col"
+                    src="https://i.imgur.com/8KM5j0Z.jpeg"
+                    alt="John Williams"
+                    class="profile-pic"
+                  />
+                  <div class="profile-text">
+                    <h4 id="name_col"></h4>
+                    <div class="contact-details">
+                      <p>
+                        <!-- <i class="fa-solid fa-venus-mars" id="mal_col"></i> Male -->
+                      </p>
+                      <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span id="mail_col"></span>
+                      </p>
+                      <p>
+                        <i class="fa-solid fa-phone"></i>
+                        <span id="phone_col"></span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="profile-details">
+                  <div class="detail-item">
+                    <span>Native</span>
+                    <p id="native_col"></p>
+                  </div>
+                  <div class="detail-item">
+                    <span>Birth date</span>
+                    <p id="birthday_col">30 Oct 1994</p>
+                  </div>
+                  <div class="detail-item">
+                    <span>Blood type</span>
+                    <p id="bloodtype_col"></p>
+                  </div>
+                  <div class="detail-item">
+                    <span>Marital Status</span>
+                    <p id="marry_col"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Address</h3>
+                <!-- <i class="fa-solid fa-pencil"></i> -->
+              </div>
+              <div class="card-body">
+                <div class="detail-item-vertical">
+                  <span>Residential Address</span>
+                  <p id="residential_address"></p>
+                </div>
+                <div class="detail-item-vertical">
+                  <span>Permanent Address</span>
+                  <p id="permanent_address"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Emergency contact</h3>
+                <!-- <i class="fa-solid fa-pencil"></i> -->
+              </div>
+              <div class="card-body">
+                <div class="detail-item-vertical">
+                  <span>Name</span>
+                  <p id="emergency_name">Olivia Bennett</p>
+                </div>
+                <div class="detail-item-vertical">
+                  <span>Relationship</span>
+                  <p id="emergency_relationship"></p>
+                </div>
+                <div class="detail-item-vertical">
+                  <span>Phone number</span>
+                  <p id="emergency_number"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card full-width">
+              <div class="card-header">
+                <h3>Education</h3>
+                <i class="fa-solid fa-pencil"></i>
+              </div>
+              <div class="card-body">
+                <ul class="education-list">
+                  <li>
+                    <h4>Master Degree - Bina Nusantara</h4>
+                    <p>Business</p>
+                    <p>GPA (3.5)</p>
+                    <p>2016 - 2018</p>
+                  </li>
+                  <li>
+                    <h4>Bachelor Degree - Bina Nusantara</h4>
+                    <p>Business</p>
+                    <p>GPA (3.9)</p>
+                    <p>2012 - 2016</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card full-width">
+              <div class="card-header">
+                <h3>Family</h3>
+                <i class="fa-solid fa-pencil"></i>
+              </div>
+              <div class="card-body">
+                <table class="family-table">
+                  <thead>
+                    <tr>
+                      <th>Family type</th>
+                      <th>Person name</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Father</td>
+                      <td>Benjamin Williams</td>
+                    </tr>
+                    <tr>
+                      <td>Mother</td>
+                      <td>Evelyn Potts</td>
+                    </tr>
+                    <tr>
+                      <td>Siblings</td>
+                      <td>James Williams<br />Emily Williams</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      async function fetchEmployeeDetail() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const empId = params.get("id");
+
+          const links = document.getElementsByClassName("personalinfo");
+          for (let link of links) {
+            link.href = `${link.getAttribute("href")}?id=${empId}`;
+          }
+
+          if (!empId) {
+            console.error("No employee ID found in URL");
+            return;
+          }
+          const res = await fetch(
+            `http://localhost:3000/api/employee/${empId}`,
+            {
+              method: "GET",
+              credentials: "include",
+            }
+          );
+          if (!res.ok) {
+            console.error("Failed to fetch employee details:", res.status);
+            return;
+          }
+          const data = await res.json();
+          console.log("Employee data:", data);
+
+          const name_colEle = document.getElementById("name_col");
+          name_colEle.textContent = data.data.full_name;
+
+          const mail_colEle = document.getElementById("mail_col");
+          mail_colEle.textContent = data.data.email;
+
+          const phone_colEle = document.getElementById("phone_col");
+          phone_colEle.textContent = data.data.phone;
+
+          const profile_col = document.getElementById("profile_col");
+          const profilePic = data?.data?.profile_pic
+            ? `http://localhost:3000${data.data.profile_pic}`
+            : "./assests/placeholder-user.png";
+          profile_col.setAttribute("src", profilePic);
+
+          const native_col = document.getElementById("native_col");
+          native_col.textContent = data.data.native;
+
+          const birthday_col = document.getElementById("birthday_col");
+          const dob = data.data.dob;
+
+          if (dob) {
+            const dateObj = new Date(dob);
+            const day = String(dateObj.getDate()).padStart(2, "0");
+            const month = String(dateObj.getMonth() + 1).padStart(2, "0"); // months start at 0
+            const year = dateObj.getFullYear();
+            birthday_col.textContent = `${day}/${month}/${year}`;
+          } else {
+            birthday_col.textContent = "—";
+          }
+
+          const bloodtype_col = document.getElementById("bloodtype_col");
+          bloodtype_col.textContent = data.data.blood_type;
+
+          const marry_col = document.getElementById("marry_col");
+          marry_col.textContent = data.data.marital_status;
+
+          const permanent_address =
+            document.getElementById("permanent_address");
+          permanent_address.textContent = data.data.permanent_address;
+
+          const residential_address = document.getElementById(
+            "residential_address"
+          );
+          residential_address.textContent = data.data.residential_address;
+
+          const emergency_name = document.getElementById("emergency_name");
+          emergency_name.textContent = data.data.emergency_name;
+
+          const emergency_relationship = document.getElementById(
+            "emergency_relationship"
+          );
+          emergency_relationship.textContent = data.data.emergency_relationship;
+
+          const emergency_number = document.getElementById("emergency_number");
+          emergency_number.textContent = data.data.emergency_phone;
+        } catch (error) {
+          console.log("error", error);
+          return;
+        }
+      }
+      fetchEmployeeDetail();
+    </script>
+  </body>
+</html>

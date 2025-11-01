@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="detail.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard_main_page">
+      <div class="dashboard_container_left_navbar">
+        <div>
+          <div class="dashboard_container_left_navbar_top">
+            <img src="./assests/logo.svg" alt="Logo" />
+            <p class="dashboard_container_left_navbar_top_heading">
+              Employee Management
+            </p>
+          </div>
+
+          <div class="dashboard_container_left_navbar_bottom">
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              style="background-color: #34b1fd; color: white"
+              onclick="window.location.href='admindashboard.html'"
+            >
+              <i class="fa-solid fa-house"></i>
+              <p>Dashboard</p>
+            </div>
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              onclick="window.location.href='attendance.html'"
+            >
+              <i class="fa-solid fa-clipboard-user"></i>
+              <p>Attendance</p>
+            </div>
+            <!-- <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-money-check-dollar"></i>
+              <p>Payroll</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <p>Performance</p>
+            </div> -->
+            <div class="dashboard_container_left_navbar_bottom_item"
+            onclick="window.location.href='./Authentication/Login.html'">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <p>Logout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard_container">
+        <header class="dashboard_navbar">
+          <nav class="dashboard_nav-links">
+            <a
+              href="./EmployeeDetail.html"
+              class="dashboard_nav-link personalinfo"
+              >Personal info</a
+            >
+            <a
+              href="#"
+              class="dashboard_nav-link dashboard_nav-link--active personalinfo"
+              >Employee details</a
+            >
+            <a href="./payroll.html" class="dashboard_nav-link personalinfo"
+              >Payroll details</a
+            >
+            <a
+              href="./payrollHistory.html"
+              class="dashboard_nav-link personalinfo"
+              >Payroll history</a
+            >
+            <!-- <a href="#" class="dashboard_nav-link personalinfo"
+              >Leave history</a
+            > -->
+          </nav>
+        </header>
+        <main class="dashboard_main">
+          <h1 class="dashboard_title">Employee details</h1>
+
+          <div class="dashboard_card-grid">
+            <section class="dashboard_card dashboard_card--detail">
+              <div class="dashboard_card-header">
+                <h2 class="dashboard_card-title">Basic Job Information</h2>
+              </div>
+
+              <div class="dashboard_info-grid">
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Employee ID</span>
+                  <span class="dashboard_info-value" id="emp_id"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Designation</span>
+                  <span class="dashboard_info-value" id="emp_des"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Department</span>
+                  <span class="dashboard_info-value" id="emp_dep"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Reporting Manager</span>
+                  <span class="dashboard_info-value" id="emp_man"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Employment Type</span>
+                  <span class="dashboard_info-value" id="emp_emp_type"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard_card dashboard_card--detail">
+              <div class="dashboard_card-header">
+                <h2 class="dashboard_card-title">Company Details</h2>
+              </div>
+
+              <div class="dashboard_info-grid" style="gap: 30px">
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Date of Joining</span>
+                  <span class="dashboard_info-value" id="emp_date"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Location</span>
+                  <span class="dashboard_info-value" id="emp_location"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Work Shift</span>
+                  <span class="dashboard_info-value" id="emp_shift"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Current Status</span>
+                  <span
+                    class="dashboard_info-value dashboard_status--active"
+                    id="emp_status"
+                  ></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Professional Contacts -->
+            <section class="dashboard_card dashboard_card--wide">
+              <div class="dashboard_card-header">
+                <h2 class="dashboard_card-title">Professional Contacts</h2>
+              </div>
+              <div
+                class="dashboard_info-grid dashboard_info-grid--professional"
+              >
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Work Email</span>
+                  <span class="dashboard_info-value" id="emp_work_email"></span>
+                </div>
+                <div class="dashboard_info-item">
+                  <span class="dashboard_info-label">Desk Phone Number</span>
+                  <span class="dashboard_info-value" id="emp_desk_num"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      async function fetchEmployeeDetail() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const empId = params.get("id");
+
+          const links = document.getElementsByClassName("personalinfo");
+          for (let link of links) {
+            link.href = `${link.getAttribute("href")}?id=${empId}`;
+          }
+
+          if (!empId) {
+            console.error("No employee ID found in URL");
+            return;
+          }
+          const res = await fetch(
+            `http://localhost:3000/api/employee_detail/${empId}`,
+            {
+              method: "GET",
+              credentials: "include",
+            }
+          );
+          if (!res.ok) {
+            console.error("Failed to fetch employee details:", res.status);
+            return;
+          }
+          const data = await res.json();
+
+          const emp_id = document.getElementById("emp_id");
+          emp_id.textContent = data.data.employee_id;
+
+          const emp_des = document.getElementById("emp_des");
+          emp_des.textContent = data.data.designation_title;
+
+          const emp_dep = document.getElementById("emp_dep");
+          emp_dep.textContent = data.data.department_name;
+
+          const emp_emp_type = document.getElementById("emp_emp_type");
+          emp_emp_type.textContent = data.data.employee_type;
+
+          const emp_date = document.getElementById("emp_date");
+          const rawDate = data.data.date_of_joining;
+
+          if (rawDate) {
+            const dateObj = new Date(rawDate);
+            const formattedDate = dateObj.toLocaleDateString("en-GB");
+            emp_date.textContent = formattedDate;
+          } else {
+            emp_date.textContent = "N/A";
+          }
+
+          const emp_location = document.getElementById("emp_location");
+          emp_location.textContent = data.data.location;
+
+          const emp_shift = document.getElementById("emp_shift");
+          emp_shift.textContent = data.data.work_shift;
+
+          const emp_status = document.getElementById("emp_status");
+          emp_status.textContent = data.data.current_status;
+
+          const emp_work_email = document.getElementById("emp_work_email");
+          emp_work_email.textContent = data.data.work_email;
+
+          const emp_desk_num = document.getElementById("emp_desk_num");
+          emp_desk_num.textContent = data.data.desk_number;
+
+          console.log("Employee data:", data);
+        } catch (error) {
+          console.log("error", error);
+          return;
+        }
+      }
+      fetchEmployeeDetail();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Portal - Payroll Details</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="leave.css" />
+  </head>
+  <body>
+    <div class="dashboard_main_page">
+      <div class="dashboard_container_left_navbar">
+        <div>
+          <div class="dashboard_container_left_navbar_top">
+            <img src="./assests/logo.svg" alt="Logo" />
+            <p class="dashboard_container_left_navbar_top_heading">
+              Employee Management
+            </p>
+          </div>
+
+          <div class="dashboard_container_left_navbar_bottom">
+            <div
+              class="dashboard_container_left_navbar_bottom_item"
+              style="background-color: #34b1fd; color: white"
+              onclick="window.location.href='admindashboard.html'"
+            >
+              <i class="fa-solid fa-house"></i>
+              <p>Dashboard</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-clipboard-user"></i>
+              <p>Attendance</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-money-check-dollar"></i>
+              <p>Payroll</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <p>Performance</p>
+            </div>
+            <div class="dashboard_container_left_navbar_bottom_item">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <p>Logout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard_container">
+        <header class="dashboard_navbar">
+          <nav class="dashboard_nav-links">
+            <a
+              href="./EmployeeDetail.html"
+              class="dashboard_nav-link"
+              id="personalinfo"
+              >Personal info</a
+            >
+            <a href="#" class="dashboard_nav-link">Employee details</a>
+            <a href="#" class="dashboard_nav-link dashboard_nav-link--active"
+              >Payroll details</a
+            >
+            <a href="#" class="dashboard_nav-link">Payroll history</a>
+            <a href="#" class="dashboard_nav-link">Leave history</a>
+            <!-- <a href="#" class="dashboard_nav-link">Attendance</a> -->
+          </nav>
+        </header>
+
+        <main class="dashboard_main">
+          <h1 class="employee_leave_leave_title">
+            Employee Leave Management (Admin View)
+          </h1>
+
+          <div class="employee_leave_leave_detail-cards-container">
+            <!-- Card 1: Employee Leave Balances (Minor Card - Left) -->
+            <div
+              class="employee_leave_leave_card employee_leave_leave_minor-card"
+            >
+              <h2>Current Leave Balances (2025)</h2>
+
+              <div class="employee_leave_leave_summary-grid">
+                <!-- Annual Leave -->
+                <div
+                  class="employee_leave_leave_stat-item employee_leave_annual"
+                >
+                  <p class="employee_leave_leave_balance">18.0</p>
+                  <p class="employee_leave_leave_type">Annual Leave</p>
+                </div>
+
+                <!-- Sick Leave -->
+                <div class="employee_leave_leave_stat-item employee_leave_sick">
+                  <p class="employee_leave_leave_balance">5.5</p>
+                  <p class="employee_leave_leave_type">Sick Leave</p>
+                </div>
+
+                <!-- Casual Leave -->
+                <div
+                  class="employee_leave_leave_stat-item employee_leave_casual"
+                >
+                  <p class="employee_leave_leave_balance">2.0</p>
+                  <p class="employee_leave_leave_type">Casual Leave</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Pending Leave Requests (Major Card - Right) -->
+            <div
+              class="employee_leave_leave_card employee_leave_leave_major-card"
+            >
+              <h2>Pending Leave Requests</h2>
+
+              <div class="employee_leave_leave_request-list">
+                <!-- Pending Request Item 1 -->
+                <div class="employee_leave_leave_request-item">
+                  <div class="employee_leave_leave_request-details">
+                    <p class="employee_leave_leave_request-dates">
+                      Dec 10, 2025 - Dec 15, 2025 (5 Days)
+                    </p>
+                    <p class="employee_leave_leave_request-type">
+                      Annual Leave
+                    </p>
+                    <p class="employee_leave_leave_request-reason">
+                      Christmas vacation planning with family.
+                    </p>
+                  </div>
+                  <div class="employee_leave_leave_request-actions">
+                    <button
+                      class="employee_leave_leave_action-button employee_leave_approve"
+                      onclick="console.log('Request Approved')"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      class="employee_leave_leave_action-button employee_leave_reject"
+                      onclick="console.log('Request Rejected')"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pending Request Item 2 -->
+                <div class="employee_leave_leave_request-item">
+                  <div class="employee_leave_leave_request-details">
+                    <p class="employee_leave_leave_request-dates">
+                      Nov 3, 2025 - Nov 3, 2025 (1 Day)
+                    </p>
+                    <p class="employee_leave_leave_request-type">
+                      Casual Leave
+                    </p>
+                    <p class="employee_leave_leave_request-reason">
+                      Appointment with Dentist.
+                    </p>
+                  </div>
+                  <div class="employee_leave_leave_request-actions">
+                    <button
+                      class="employee_leave_leave_action-button employee_leave_approve"
+                      onclick="console.log('Request Approved')"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      class="employee_leave_leave_action-button employee_leave_reject"
+                      onclick="console.log('Request Rejected')"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leave History Table (Full Width) -->
+          <div class="employee_leave_leave_card">
+            <h2>Full Leave History</h2>
+
+            <div class="employee_leave_leave_table-container">
+              <table class="employee_leave_leave_table">
+                <thead>
+                  <tr>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Type</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2025-09-15</td>
+                    <td>2025-09-17</td>
+                    <td>Annual Leave</td>
+                    <td>3.0</td>
+                    <td>
+                      <span
+                        class="employee_leave_leave_status-badge employee_leave_approved"
+                        >Approved</span
+                      >
+                    </td>
+                    <td>Family trip to the mountains.</td>
+                  </tr>
+                  <tr>
+                    <td>2025-08-20</td>
+                    <td>2025-08-20</td>
+                    <td>Sick Leave</td>
+                    <td>1.0</td>
+                    <td>
+                      <span
+                        class="employee_leave_leave_status-badge employee_leave_rejected"
+                        >Rejected</span
+                      >
+                    </td>
+                    <td>Mild fever and body aches.</td>
+                  </tr>
+                  <tr>
+                    <td>2025-07-01</td>
+                    <td>2025-07-02</td>
+                    <td>Casual Leave</td>
+                    <td>2.0</td>
+                    <td>
+                      <span
+                        class="employee_leave_leave_status-badge employee_leave_approved"
+                        >Approved</span
+                      >
+                    </td>
+                    <td>Attending a cousin's wedding.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+:root {
+  --primary-blue: #007bff;
+  --text-dark: #333;
+  --text-medium: #666;
+  --background-light: #f4f7f6;
+  --border-color: #eee;
+  --card-bg: white;
+  --success-green: #28a745;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+}
+
+.dashboard_container {
+  margin-left: 260px;
+}
+
+.dashboard_navbar {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 0;
+  margin-bottom: 20px;
+}
+
+.dashboard_nav-links {
+  width: 1170px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 47px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.dashboard_nav-link {
+  text-decoration: none;
+  color: var(--text-medium);
+  font-weight: 500;
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.dashboard_nav-link:hover,
+.dashboard_nav-link--active {
+  color: var(--primary-blue);
+  border-bottom-color: var(--primary-blue);
+}
+
+
+.content-area {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.content-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+
+.table-card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow-x: auto; 
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  border-bottom: 2px solid var(--border-color);
+}
+
+th {
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-medium);
+  background-color: var(--table-header-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+td {
+  padding: 16px;
+  font-size: 15px;
+  color: var(--text-dark);
+  vertical-align: middle;
+}
+
+
+.payslip-link {
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.payslip-link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}

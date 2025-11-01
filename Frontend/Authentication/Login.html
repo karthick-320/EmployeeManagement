@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Employee Portal</title>
+    <link rel="stylesheet" href="Login.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="login_container_page">
+      <div class="login_container_card">
+        <div class="login_container_card_left">
+          <div class="login_container_card_left_logo">
+            <img src="../assests/logo.svg" alt="" />
+          </div>
+
+          <p class="login_container_card_left_heading">Sign in</p>
+
+          <form class="login_container_card_left_form" id="loginForm">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="login_container_input"
+              placeholder="Email address"
+              required
+            />
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="login_container_input"
+              placeholder="Password"
+              required
+            />
+            <button type="submit">Login</button>
+
+            <p
+              id="login_error"
+              class="login_container_error"
+              aria-live="polite"
+              style="color: red"
+            ></p>
+          </form>
+
+          <p style="margin-top: 10px">
+            Forgotten password? <span>Reset now</span>
+          </p>
+        </div>
+
+        <div
+          class="login_container_card_middle"
+          style="width: 2px; background-color: lightgray"
+        ></div>
+
+        <div class="login_container_card_right">
+          <img src="../assests/login.svg" alt="Login illustration" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const errorElement = document.getElementById("login_error");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorElement.textContent = "";
+
+        const payload = {
+          email: form.email.value.trim(),
+          password: form.password.value,
+        };
+
+        try {
+          const res = await fetch("http://localhost:3000/api/login", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            errorElement.textContent = data.message || "Login failed";
+            return;
+          }
+          console.log(data);
+          form.reset();
+          window.location.href = "../admindashboard.html";
+        } catch (err) {
+          errorElement.textContent = "Server unreachable." + err;
+        }
+      });
+    </script>
+  </body>
+</html>
